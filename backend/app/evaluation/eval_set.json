@@ -1,0 +1,1422 @@
+[
+  {
+    "id": "eval_001",
+    "question": "在 iBGP 拓扑中，部署 BGP Route Reflector 的核心目的是什么？",
+    "relevant_chunk_ids": [
+      3073,
+      3074,
+      3085,
+      3089,
+      3279,
+      4389,
+      4497,
+      5042,
+      5043,
+      5058,
+      5059,
+      5060
+    ],
+    "required_facts": [
+      "RFC 4271 假设 AS 内所有 BGP speaker 通过 iBGP 维护一致的外部路由视图",
+      "FRR 文档包含 Route Reflector 配置与说明"
+    ],
+    "forbidden_claims": [
+      "Route Reflector 只能反射 eBGP 路由"
+    ],
+    "difficulty": "easy",
+    "category": "routing",
+    "gold_answer": "Route Reflector 用来打破 iBGP 全互联的扩展性限制，由反射器把从一个客户端学到的 iBGP 路由反射给其他客户端或非客户端对等体。"
+  },
+  {
+    "id": "eval_002",
+    "question": "为什么不应该在应用到 Route Reflector 客户端的 route-map 中使用 `set ip next-hop`？",
+    "relevant_chunk_ids": [
+      3072,
+      3073,
+      3079,
+      3080,
+      3621,
+      3623,
+      3624,
+      3626,
+      3627
+    ],
+    "required_facts": [
+      "Cisco 文档注明 reflected routes 上不要对 route reflector clients 使用 set ip next-hop",
+      "该场景与路由反射相关"
+    ],
+    "forbidden_claims": [
+      "对 Route Reflector 客户端改写下一跳是 Cisco 推荐做法"
+    ],
+    "difficulty": "hard",
+    "category": "routing",
+    "gold_answer": "Cisco 文档明确提示这会导致反射路由的下一跳处理出现常见配置错误，因此对 RR 客户端的反射路由不要这样改写下一跳。"
+  },
+  {
+    "id": "eval_003",
+    "question": "在 Cisco/FRR 风格的 BGP 配置里，`neighbor x.x.x.x remote-as <ASN>` 这条命令用于定义什么？",
+    "relevant_chunk_ids": [
+      2875,
+      2878,
+      3163,
+      3422,
+      3423,
+      3505,
+      3506,
+      4375,
+      4376,
+      4410,
+      4507,
+      4555
+    ],
+    "required_facts": [
+      "样例配置中使用 neighbor 远端地址 remote-as ASN 定义邻居",
+      "remote-as 是建立 BGP 邻居的基础参数"
+    ],
+    "forbidden_claims": [
+      "remote-as 用来配置邻居的本地 Router ID"
+    ],
+    "difficulty": "easy",
+    "category": "routing",
+    "gold_answer": "它用于把指定邻居绑定到一个远端 AS，建立该邻居的 BGP 对等体基本属性。"
+  },
+  {
+    "id": "eval_004",
+    "question": "RFC 4271 为什么假设同一 AS 内的所有 BGP speaker 之间需要维护 iBGP 连接？",
+    "relevant_chunk_ids": [
+      4371,
+      4375,
+      4388,
+      4538,
+      4985,
+      4987,
+      4995,
+      4996,
+      5017,
+      5058,
+      5059,
+      5060
+    ],
+    "required_facts": [
+      "RFC 4271 假设 AS 内所有 BGP speakers 通过 iBGP 维护一致的外部路由视图"
+    ],
+    "forbidden_claims": [
+      "RFC 4271 规定 iBGP 默认不需要任何内部对等关系"
+    ],
+    "difficulty": "medium",
+    "category": "routing",
+    "gold_answer": "因为这样可以在 AS 内提供一致的外部路由视图，RFC 4271 以此作为基础行为假设。"
+  },
+  {
+    "id": "eval_005",
+    "question": "在 BGP 中，什么场景下会出现 RFC 4271 描述的 third-party NEXT_HOP，用于解决什么问题？",
+    "relevant_chunk_ids": [
+      3080,
+      3128,
+      3258,
+      3268,
+      3627,
+      3634,
+      3861,
+      4982,
+      4991,
+      4993,
+      4995,
+      4996,
+      5064,
+      5065,
+      5068
+    ],
+    "required_facts": [
+      "NEXT_HOP 是众所周知的必选属性",
+      "RFC 4271 描述了 third-party NEXT_HOP 的使用情形"
+    ],
+    "forbidden_claims": [
+      "third-party NEXT_HOP 只允许在 OSPF 邻接之间使用"
+    ],
+    "difficulty": "hard",
+    "category": "routing",
+    "gold_answer": "当路由来自外部邻居时，BGP speaker 可以保留一个相邻路由器地址作为下一跳，这是一种 third-party NEXT_HOP，用来适配非完全桥接等介质场景。"
+  },
+  {
+    "id": "eval_006",
+    "question": "如果某条 BGP 最优路由的 IGP 到达下一跳代价发生变化，路由器应该怎样处理？",
+    "relevant_chunk_ids": [
+      3036,
+      3037,
+      3038,
+      3041,
+      3042,
+      5014,
+      5016,
+      5017,
+      5018
+    ],
+    "required_facts": [
+      "当 NEXT_HOP 不可解析时路由不能安装",
+      "NEXT_HOP 或到 NEXT_HOP 的 IGP 代价变化时必须重新执行 Phase 2"
+    ],
+    "forbidden_claims": [
+      "BGP 选路与到下一跳的 IGP 代价无关"
+    ],
+    "difficulty": "hard",
+    "category": "routing",
+    "gold_answer": "RFC 4271 要求重新执行 Phase 2 Route Selection，因为 immediate next-hop 或到 NEXT_HOP 的 IGP cost 变化会影响选路结果。"
+  },
+  {
+    "id": "eval_007",
+    "question": "BGP 把路由发给内部对等体时，AS_PATH 通常会怎样携带？",
+    "relevant_chunk_ids": [
+      2957,
+      3049,
+      3159,
+      3161,
+      3162,
+      3534,
+      3535,
+      3537,
+      4423,
+      4991,
+      4994,
+      4995,
+      5021,
+      5025
+    ],
+    "required_facts": [
+      "BGP 传播路由时会按邻居位置修改 AS_PATH",
+      "发给内部对等体的 UPDATE 会携带 AS_PATH 属性，且可以为空"
+    ],
+    "forbidden_claims": [
+      "发送给 iBGP 对等体时必须总是把本地 AS prepend 到 AS_PATH"
+    ],
+    "difficulty": "medium",
+    "category": "routing",
+    "gold_answer": "发给 internal peers 的 UPDATE 仍包含 AS_PATH 属性，但该属性可以是长度为零的空 AS_PATH。"
+  },
+  {
+    "id": "eval_008",
+    "question": "FRR 的 `neighbor PEER soft-reconfiguration inbound` 主要解决什么运维需求？",
+    "relevant_chunk_ids": [
+      3369,
+      3370,
+      3371,
+      3373,
+      3374,
+      4374,
+      4413,
+      4509,
+      4514,
+      4516
+    ],
+    "required_facts": [
+      "FRR 文档说明 soft-reconfiguration inbound 与避免 full BGP session reset 相关"
+    ],
+    "forbidden_claims": [
+      "soft-reconfiguration inbound 会关闭入方向策略评估"
+    ],
+    "difficulty": "hard",
+    "category": "routing",
+    "gold_answer": "它允许在入方向保存更新信息，便于在不做硬重置的情况下重新评估策略；否则很多变更需要完整重建 BGP 会话。"
+  },
+  {
+    "id": "eval_009",
+    "question": "FRR 中 `bgp route-reflector allow-outbound-policy` 的作用是什么？",
+    "relevant_chunk_ids": [
+      3072,
+      3073,
+      3080,
+      3088,
+      3089,
+      4364,
+      4380,
+      4418,
+      4419,
+      4511,
+      4603,
+      5042,
+      5043
+    ],
+    "required_facts": [
+      "FRR 默认不会把 out route-map 的属性修改反映到 reflected routes",
+      "allow-outbound-policy 用于放开这种行为"
+    ],
+    "forbidden_claims": [
+      "allow-outbound-policy 会禁用 Route Reflector 的反射功能"
+    ],
+    "difficulty": "hard",
+    "category": "routing",
+    "gold_answer": "默认情况下，对出方向 route-map 做的属性修改不会体现在被反射的路由上；启用该选项后，反射路由也会应用这些出方向策略修改。"
+  },
+  {
+    "id": "eval_010",
+    "question": "FRR 示例中把不同 `prefix-list` 绑定到客户、对等和上游邻居的入方向，主要是在做什么？",
+    "relevant_chunk_ids": [
+      3872,
+      3873,
+      4365,
+      4374,
+      4501,
+      4502,
+      4514,
+      4603,
+      4610,
+      4632,
+      4637,
+      4649
+    ],
+    "required_facts": [
+      "FRR 示例把 prefix-list 应用于不同邻居的 in 方向",
+      "prefix-list 用于前缀过滤"
+    ],
+    "forbidden_claims": [
+      "prefix-list 只能影响出方向广播，不能用于入方向过滤"
+    ],
+    "difficulty": "medium",
+    "category": "routing",
+    "gold_answer": "这是按邻居角色做前缀接收边界控制，只允许符合各自策略的网段进入 BGP。"
+  },
+  {
+    "id": "eval_011",
+    "question": "FRR 的 per-neighbor Site-of-Origin（SoO）扩展社区用于什么场景？",
+    "relevant_chunk_ids": [
+      3341,
+      3420,
+      3422,
+      3424,
+      3425,
+      3590,
+      3591,
+      3595,
+      3596,
+      4365,
+      4443,
+      4444,
+      4460,
+      4461,
+      4632,
+      4637
+    ],
+    "required_facts": [
+      "FRR 提供按邻居配置 SoO 扩展社区的能力"
+    ],
+    "forbidden_claims": [
+      "SoO 的作用是替代 remote-as 指定邻居 AS"
+    ],
+    "difficulty": "medium",
+    "category": "routing",
+    "gold_answer": "它用于在站点间或路由泄漏场景中标记来源，避免某站点的路由经另一条路径又回流到原站点。"
+  },
+  {
+    "id": "eval_012",
+    "question": "当同一前缀的较粗汇总路由和更具体路由都被接受时，BGP 决策过程在 Loc-RIB 中应如何安装？",
+    "relevant_chunk_ids": [
+      2913,
+      3198,
+      3398,
+      3847,
+      4372,
+      4510,
+      4511,
+      4512,
+      4513,
+      4988,
+      5015,
+      5016,
+      5018,
+      5019
+    ],
+    "required_facts": [
+      "RFC 4271 讨论了 less specific 与 more specific route 同时接受时的处理",
+      "Loc-RIB 安装可以同时保留二者或其聚合结果"
+    ],
+    "forbidden_claims": [
+      "BGP 一旦接受更具体路由就必须删除较粗前缀路由"
+    ],
+    "difficulty": "medium",
+    "category": "routing",
+    "gold_answer": "RFC 4271 说明如果较粗和更具体路由都被接受，Decision Process 必须在 Loc-RIB 中安装两者或等价的聚合结果，而不是简单丢弃其中一个。"
+  },
+  {
+    "id": "eval_013",
+    "question": "FRR 中 `neighbor PEER password PASSWORD` 一般用于哪类安全控制？",
+    "relevant_chunk_ids": [
+      4360,
+      4362,
+      4365,
+      4374,
+      4412,
+      4509,
+      4512,
+      4580,
+      4599,
+      4600,
+      4601,
+      4612,
+      4617,
+      4936
+    ],
+    "required_facts": [
+      "FRR 文档说明 neighbor password 会为连接远端对等体的 TCP socket 设置 MD5 password"
+    ],
+    "forbidden_claims": [
+      "neighbor password 用于给 OSPF LSA 做签名"
+    ],
+    "difficulty": "easy",
+    "category": "security",
+    "gold_answer": "它用于给 BGP 邻居 TCP 连接配置 MD5 口令，减少伪造会话和异常连接的风险。"
+  },
+  {
+    "id": "eval_014",
+    "question": "FRR 文档里的 bogon ASN 过滤示例是如何利用 `bgp as-path access-list` 完成的？",
+    "relevant_chunk_ids": [
+      2912,
+      2913,
+      2914,
+      3002,
+      3161,
+      3557,
+      3558,
+      4371,
+      4375,
+      4421,
+      4422,
+      4423
+    ],
+    "required_facts": [
+      "FRR 用 bgp as-path access-list 定义 AS_PATH 过滤规则",
+      "bogon ASN 过滤示例展示了 permit/deny 规则与正则匹配"
+    ],
+    "forbidden_claims": [
+      "bogon ASN 过滤依赖 OSPF stub area 配置"
+    ],
+    "difficulty": "hard",
+    "category": "security",
+    "gold_answer": "它通过为保留或异常 ASN 编写 AS_PATH 正则规则，再在策略中引用这些列表，对包含 bogon ASN 的路由做拒绝或隔离。"
+  },
+  {
+    "id": "eval_015",
+    "question": "如果你想根据 AS_PATH 来筛选或改写 BGP 路由，通常会怎样组合 FRR/Cisco 的策略对象？",
+    "relevant_chunk_ids": [
+      2834,
+      2913,
+      2957,
+      3158,
+      3159,
+      3534,
+      3537,
+      3667,
+      3872,
+      3873,
+      3893,
+      4389,
+      4541,
+      4603,
+      4995,
+      5021,
+      5025
+    ],
+    "required_facts": [
+      "as-path access-list 用来描述可匹配的 AS_PATH 模式",
+      "route-map 可以通过 match as-path 引用该列表"
+    ],
+    "forbidden_claims": [
+      "AS_PATH 过滤只能在 Linux 防火墙里完成，不能在 BGP 策略里做"
+    ],
+    "difficulty": "medium",
+    "category": "security",
+    "gold_answer": "通常先定义 `as-path access-list`，再在 route-map 中用 `match as-path` 引用它，之后决定 permit、deny 或执行相应 set 动作。"
+  },
+  {
+    "id": "eval_016",
+    "question": "FRR 示例里把社区值 `64512:100` 标记为 blackhole，其运维含义是什么？",
+    "relevant_chunk_ids": [
+      3341,
+      3342,
+      3548,
+      3872,
+      4424,
+      4425,
+      4502,
+      4503,
+      4508,
+      4632,
+      4637,
+      4638
+    ],
+    "required_facts": [
+      "FRR 示例注释说明 64512:100 用于 blackhole the prefix"
+    ],
+    "forbidden_claims": [
+      "blackhole 社区的作用是强制建立新的 BGP 邻接"
+    ],
+    "difficulty": "medium",
+    "category": "security",
+    "gold_answer": "它表示收到该社区标记的前缀应被当作黑洞路由处理，用于快速丢弃受攻击或不应继续转发的流量。"
+  },
+  {
+    "id": "eval_017",
+    "question": "FRR 示例里把社区值 `64512:200` 定义为 `set no_export`，这种控制适合什么目标？",
+    "relevant_chunk_ids": [
+      3547,
+      3548,
+      3556,
+      3574,
+      3590,
+      4044,
+      4045,
+      4370,
+      4388,
+      4501,
+      4502,
+      4503
+    ],
+    "required_facts": [
+      "FRR 示例说明 64512:200 对应 set no_export"
+    ],
+    "forbidden_claims": [
+      "no_export 社区会让路由优先在所有外部 AS 中传播"
+    ],
+    "difficulty": "medium",
+    "category": "security",
+    "gold_answer": "它适合限制路由继续向外部域传播，避免某些内部或临时前缀被上游或外部 AS 继续转发。"
+  },
+  {
+    "id": "eval_018",
+    "question": "根据 Linux `ip(7)`，修改防火墙设置和绑定特权端口分别需要什么能力，为什么这属于最小权限控制的一部分？",
+    "relevant_chunk_ids": [
+      4206,
+      4228,
+      4229,
+      4230,
+      4231,
+      4233,
+      4294,
+      4295,
+      4296,
+      4754,
+      4755,
+      4756,
+      4765,
+      4766
+    ],
+    "required_facts": [
+      "ip(7) 说明修改 firewall settings 需要 CAP_NET_ADMIN",
+      "绑定 privileged port 需要 CAP_NET_BIND_SERVICE"
+    ],
+    "forbidden_claims": [
+      "只要有普通用户权限就可以修改 Linux 防火墙和绑定特权端口"
+    ],
+    "difficulty": "hard",
+    "category": "security",
+    "gold_answer": "修改防火墙需要 `CAP_NET_ADMIN`，绑定特权端口需要 `CAP_NET_BIND_SERVICE`。它们把高风险网络操作拆成独立能力，避免给进程完整 root 权限。"
+  },
+  {
+    "id": "eval_019",
+    "question": "为什么 `show bgp all neighbors` 输出里能看到 ACL、prefix-filter 或 ORF 相关信息，这对安全排障有什么帮助？",
+    "relevant_chunk_ids": [
+      3445,
+      3446,
+      3684,
+      3685,
+      3686,
+      3687,
+      3689,
+      3898,
+      3899,
+      3900,
+      3912,
+      4418,
+      4483,
+      4484
+    ],
+    "required_facts": [
+      "Cisco 文档说明 show bgp all neighbors 可以显示 ACLs 与 prefix-filter 等信息"
+    ],
+    "forbidden_claims": [
+      "show bgp all neighbors 只能显示 TCP 端口，不能显示任何过滤策略信息"
+    ],
+    "difficulty": "medium",
+    "category": "security",
+    "gold_answer": "因为该命令可以展示邻居接收和发送的过滤策略、ACL 和 ORF 信息，便于确认某条路由是被策略拒绝、没被接收，还是根本没有被通告。"
+  },
+  {
+    "id": "eval_020",
+    "question": "在多站点路由泄漏设计里，为什么给邻居打 SoO 标签可以降低路由回流风险？",
+    "relevant_chunk_ids": [
+      3388,
+      3423,
+      3424,
+      3425,
+      3426,
+      3589,
+      3590,
+      3591,
+      3595,
+      3596,
+      4443,
+      4444,
+      4461,
+      4804,
+      4835,
+      4869
+    ],
+    "required_facts": [
+      "FRR 文档给出按邻居配置 SoO 的能力，适用于站点来源标记"
+    ],
+    "forbidden_claims": [
+      "SoO 只能用来统计 BGP 报文数量，不能参与策略控制"
+    ],
+    "difficulty": "medium",
+    "category": "security",
+    "gold_answer": "因为 SoO 能标记路由的站点来源，后续策略据此阻止相同来源的路由再次被引回原站点。"
+  },
+  {
+    "id": "eval_021",
+    "question": "Linux `ip(7)` 中创建 IPv4 TCP socket 的基本地址族和 socket 类型分别是什么？",
+    "relevant_chunk_ids": [
+      4230,
+      4231,
+      4232,
+      4235,
+      4237,
+      4245,
+      4267,
+      4281,
+      4282,
+      4283,
+      4284,
+      4290,
+      4291,
+      4294,
+      4295
+    ],
+    "required_facts": [
+      "ip(7) 示例展示了 `socket(AF_INET, ...)` 的创建方式"
+    ],
+    "forbidden_claims": [
+      "创建 IPv4 TCP socket 必须使用 AF_INET6 和 SOCK_RAW"
+    ],
+    "difficulty": "easy",
+    "category": "linux",
+    "gold_answer": "地址族是 `AF_INET`，TCP socket 使用 `SOCK_STREAM`。"
+  },
+  {
+    "id": "eval_022",
+    "question": "Linux `ip(7)` 为什么说基础 IP 协议本身不提供端口号？",
+    "relevant_chunk_ids": [
+      4225,
+      4228,
+      4229,
+      4230,
+      4231,
+      4238,
+      4245,
+      4251,
+      4283,
+      4284,
+      4294,
+      4295,
+      4296
+    ],
+    "required_facts": [
+      "ip(7) 明确指出 basic IP protocol does not supply port numbers",
+      "端口由 udp(7)、tcp(7) 等更高层协议实现"
+    ],
+    "forbidden_claims": [
+      "IP 层自己维护 TCP 和 UDP 端口状态机"
+    ],
+    "difficulty": "medium",
+    "category": "linux",
+    "gold_answer": "因为端口是由更高层的 UDP、TCP 等协议实现的，基础 IP 只负责地址和报文传送。"
+  },
+  {
+    "id": "eval_023",
+    "question": "Linux `ip(7)` 把 IPv4 地址大体分成哪三类？",
+    "relevant_chunk_ids": [
+      4220,
+      4221,
+      4228,
+      4229,
+      4230,
+      4231,
+      4238,
+      4245,
+      4288,
+      4289,
+      4290,
+      4299,
+      4300,
+      4301,
+      4306,
+      4307
+    ],
+    "required_facts": [
+      "ip(7) 说明 IPv4 addresses are divided into unicast, broadcast, and multicast"
+    ],
+    "forbidden_claims": [
+      "Linux 只支持 unicast 和 anycast 两类 IPv4 地址"
+    ],
+    "difficulty": "easy",
+    "category": "linux",
+    "gold_answer": "分成 unicast、broadcast 和 multicast 三类。"
+  },
+  {
+    "id": "eval_024",
+    "question": "在 Linux 中向广播地址发送报文前，常见的两个前提是什么？",
+    "relevant_chunk_ids": [
+      4220,
+      4223,
+      4232,
+      4233,
+      4235,
+      4236,
+      4237,
+      4243,
+      4247,
+      4255,
+      4256,
+      4287,
+      4291,
+      4298,
+      4299,
+      4309,
+      4310,
+      4663,
+      4664
+    ],
+    "required_facts": [
+      "向 broadcast address 发包时未设置 SO_BROADCAST 会失败",
+      "相关操作可能因权限不足返回 EACCES"
+    ],
+    "forbidden_claims": [
+      "Linux 默认允许任意进程无条件向广播地址发包"
+    ],
+    "difficulty": "easy",
+    "category": "linux",
+    "gold_answer": "需要开启 `SO_BROADCAST`，而且调用进程必须具备相应权限，否则可能得到 `EACCES`。"
+  },
+  {
+    "id": "eval_025",
+    "question": "如果应用在 Linux 上绑定了一个并不存在的接口地址或本机并不拥有的源地址，`ip(7)` 提示可能出现什么错误？",
+    "relevant_chunk_ids": [
+      4228,
+      4229,
+      4230,
+      4231,
+      4234,
+      4245,
+      4246,
+      4247,
+      4261,
+      4263,
+      4294,
+      4295,
+      4296
+    ],
+    "required_facts": [
+      "ip(7) 说明 EADDRNOTAVAIL 对应 nonexistent interface 或 source address was not local"
+    ],
+    "forbidden_claims": [
+      "绑定不存在的本地地址通常会返回 OSPF 邻居状态为 Down"
+    ],
+    "difficulty": "medium",
+    "category": "linux",
+    "gold_answer": "通常会出现 `EADDRNOTAVAIL`，表示请求的接口不存在或源地址不是本地地址。"
+  },
+  {
+    "id": "eval_026",
+    "question": "Linux 旧式 `SOCK_PACKET` 接口为什么不建议继续使用，应该改成什么？",
+    "relevant_chunk_ids": [
+      4229,
+      4233,
+      4235,
+      4236,
+      4237,
+      4243,
+      4249,
+      4255,
+      4258,
+      4260,
+      4261,
+      4262,
+      4298,
+      4299,
+      4309,
+      4310
+    ],
+    "required_facts": [
+      "ip(7) 明确说明 SOCK_PACKET 语法已弃用",
+      "推荐替换为 AF_PACKET + SOCK_RAW"
+    ],
+    "forbidden_claims": [
+      "SOCK_PACKET 是 Linux 推荐的最新链路层抓包接口"
+    ],
+    "difficulty": "medium",
+    "category": "linux",
+    "gold_answer": "`SOCK_PACKET` 已被弃用，应该改用 `socket(AF_PACKET, SOCK_RAW, protocol)` 以及新的 `sockaddr_ll` 结构。"
+  },
+  {
+    "id": "eval_027",
+    "question": "Linux `ipv6(7)` 为什么说只支持 IPv6 API 的程序也可以处理 IPv4 连接？",
+    "relevant_chunk_ids": [
+      4230,
+      4231,
+      4232,
+      4234,
+      4238,
+      4244,
+      4245,
+      4246,
+      4250,
+      4251,
+      4283
+    ],
+    "required_facts": [
+      "IPv6 API 旨在尽量兼容 IPv4 API",
+      "可使用 IPv4-mapped-on-IPv6 地址处理 IPv4 连接"
+    ],
+    "forbidden_claims": [
+      "IPv6 socket 永远无法接收任何 IPv4 连接"
+    ],
+    "difficulty": "easy",
+    "category": "linux",
+    "gold_answer": "因为可以使用 IPv4-mapped-on-IPv6 地址类型，库函数会透明处理，使程序只支持 AF_INET6 API 也能兼容 IPv4。"
+  },
+  {
+    "id": "eval_028",
+    "question": "Linux `ipv6(7)` 提到 IPv4 和 IPv6 共享本地端口空间，这对双栈服务的监听设计意味着什么？",
+    "relevant_chunk_ids": [
+      4230,
+      4231,
+      4232,
+      4233,
+      4238,
+      4242,
+      4243,
+      4244,
+      4245,
+      4246
+    ],
+    "required_facts": [
+      "ipv6(7) 明确说明 IPv4 and IPv6 share the local port space",
+      "IPv4 报文到 IPv6 socket 时会映射成 v6 地址形式"
+    ],
+    "forbidden_claims": [
+      "IPv4 和 IPv6 在 Linux 上始终使用完全独立的本地端口空间"
+    ],
+    "difficulty": "hard",
+    "category": "linux",
+    "gold_answer": "意味着双栈服务不能把同一个本地端口当成两套完全独立资源来随意重复占用，需要考虑 v4/v6 监听的复用与冲突关系。"
+  },
+  {
+    "id": "eval_029",
+    "question": "在 Linux 的 `sockaddr_in6` 结构里，`sin6_scope_id` 在什么情况下最关键？",
+    "relevant_chunk_ids": [
+      4220,
+      4229,
+      4232,
+      4233,
+      4237,
+      4245,
+      4246,
+      4247,
+      4248,
+      4249,
+      4255,
+      4256,
+      4261,
+      4262,
+      4298,
+      4299,
+      4309,
+      4310
+    ],
+    "required_facts": [
+      "sin6_scope_id 依赖地址作用域",
+      "Linux 只对 link-local address 使用它并存放 interface index"
+    ],
+    "forbidden_claims": [
+      "sin6_scope_id 用来表示 BGP 邻居的远端 AS 号"
+    ],
+    "difficulty": "medium",
+    "category": "linux",
+    "gold_answer": "对链路本地 IPv6 地址最关键；Linux 用它携带接口索引，指出该地址属于哪块接口。"
+  },
+  {
+    "id": "eval_030",
+    "question": "在 Linux IPv6 API 中，`::1`、`IN6ADDR_ANY_INIT` 和 `::FFFF:<IPv4>` 分别代表哪类地址语义？",
+    "relevant_chunk_ids": [
+      3699,
+      3845,
+      4232,
+      4233,
+      4245,
+      4246,
+      4247,
+      4249,
+      4250,
+      4260,
+      4261,
+      4262,
+      4515,
+      4516,
+      4662,
+      4664
+    ],
+    "required_facts": [
+      "ipv6(7) 给出 loopback、any 与 IPv4-mapped 地址说明"
+    ],
+    "forbidden_claims": [
+      "::1 是 IPv6 广播地址"
+    ],
+    "difficulty": "hard",
+    "category": "linux",
+    "gold_answer": "`::1` 是 IPv6 回环地址，`IN6ADDR_ANY_INIT` 用于任意地址初始化，`::FFFF:<IPv4>` 表示 IPv4-mapped-on-IPv6 地址。"
+  },
+  {
+    "id": "eval_031",
+    "question": "RFC 4271 规定 BGP 默认监听哪个 TCP 端口？",
+    "relevant_chunk_ids": [
+      2838,
+      2839,
+      3207,
+      3208,
+      3329,
+      5005,
+      5010,
+      5011,
+      5012,
+      5013
+    ],
+    "required_facts": [
+      "BGP listens on TCP port 179",
+      "RFC 4271 说明 destination port number SHOULD be 179"
+    ],
+    "forbidden_claims": [
+      "BGP 默认通过 UDP 179 建立会话"
+    ],
+    "difficulty": "easy",
+    "category": "protocol",
+    "gold_answer": "BGP 监听 TCP 179 端口。"
+  },
+  {
+    "id": "eval_032",
+    "question": "BGP UPDATE 报文可以在什么状态下被接收，若在其他状态收到会怎样？",
+    "relevant_chunk_ids": [
+      3359,
+      3360,
+      3361,
+      3410,
+      3418,
+      5008,
+      5010,
+      5011,
+      5012,
+      5014
+    ],
+    "required_facts": [
+      "RFC 4271 明确指出 UPDATE message may be received only in the Established state"
+    ],
+    "forbidden_claims": [
+      "BGP 在 Idle 和 Active 状态也能正常处理 UPDATE 报文"
+    ],
+    "difficulty": "medium",
+    "category": "protocol",
+    "gold_answer": "UPDATE 只能在 Established 状态下接收，在其他状态收到属于协议错误。"
+  },
+  {
+    "id": "eval_033",
+    "question": "RFC 4271 对 `Invalid NEXT_HOP Attribute` 的判定核心是什么？",
+    "relevant_chunk_ids": [
+      4991,
+      4995,
+      4996,
+      4999,
+      5016,
+      5064,
+      5065,
+      5066
+    ],
+    "required_facts": [
+      "Invalid NEXT_HOP Attribute 的 Data 字段应包含错误属性",
+      "语法正确性要求 NEXT_HOP 表示有效 IP host address"
+    ],
+    "forbidden_claims": [
+      "只要 NEXT_HOP 可达，就不需要是合法 IP 地址"
+    ],
+    "difficulty": "medium",
+    "category": "protocol",
+    "gold_answer": "核心是 NEXT_HOP 属性在语法上必须是合法的 IP 主机地址；若属性字段格式错误，就应按 Invalid NEXT_HOP Attribute 处理。"
+  },
+  {
+    "id": "eval_034",
+    "question": "按照 RFC 4271 的概念模型，Adj-RIBs-In、Loc-RIB 和 Adj-RIBs-Out 在 Decision Process 中分别处于什么角色？",
+    "relevant_chunk_ids": [
+      4511,
+      4512,
+      4513,
+      4514,
+      4538,
+      4794,
+      4835,
+      4861,
+      4988,
+      5014,
+      5015,
+      5018,
+      5019
+    ],
+    "required_facts": [
+      "Decision Process 的输出会存入 Adj-RIBs-Out 并按策略通告",
+      "Loc-RIB 是本地选中的路由集合"
+    ],
+    "forbidden_claims": [
+      "Adj-RIBs-Out 只存储 OSPF 的 LSA，不存 BGP 路由"
+    ],
+    "difficulty": "hard",
+    "category": "protocol",
+    "gold_answer": "Adj-RIBs-In 保存从邻居学来的候选路由，Decision Process 选择后把结果放入 Loc-RIB，再按策略生成要发给各邻居的 Adj-RIBs-Out。"
+  },
+  {
+    "id": "eval_035",
+    "question": "BGP Decision Process 的 Phase 1 一般在什么事件后被触发？",
+    "relevant_chunk_ids": [
+      4378,
+      4407,
+      4984,
+      5014,
+      5015,
+      5016,
+      5018
+    ],
+    "required_facts": [
+      "Phase 1 是 Calculation of Degree of Preference",
+      "该阶段在收到新路由或替换路由 UPDATE 时触发"
+    ],
+    "forbidden_claims": [
+      "Phase 1 只在 OSPF Hello 超时后触发"
+    ],
+    "difficulty": "medium",
+    "category": "protocol",
+    "gold_answer": "当本地 BGP speaker 从邻居收到广告新路由、替换路由或与策略相关的 UPDATE 时，会触发 Phase 1 计算偏好度。"
+  },
+  {
+    "id": "eval_036",
+    "question": "RFC 4271 为什么强调 BGP 路由选择准则必须按指定顺序应用，并在只剩一条候选路由时终止？",
+    "relevant_chunk_ids": [
+      2957,
+      3064,
+      4366,
+      4372,
+      4373,
+      4982,
+      5017,
+      5018,
+      5021,
+      5028
+    ],
+    "required_facts": [
+      "RFC 4271 指出 criteria MUST be applied in the order specified",
+      "算法在只剩一个候选路由时终止"
+    ],
+    "forbidden_claims": [
+      "BGP 选路标准的执行顺序无关紧要"
+    ],
+    "difficulty": "hard",
+    "category": "protocol",
+    "gold_answer": "因为选路准则是有序裁剪过程，不同顺序可能得出不同结果；当只剩一条候选时就可以结束，从而得到稳定的最优路由。"
+  },
+  {
+    "id": "eval_037",
+    "question": "OSPF stub area 对 AS-external LSA 的传播有什么限制？",
+    "relevant_chunk_ids": [
+      4575,
+      4577,
+      4583,
+      4584,
+      4803,
+      4843,
+      4847,
+      4848,
+      4849
+    ],
+    "required_facts": [
+      "RFC 2328 说明 AS-external-LSAs are not flooded into/throughout stub areas"
+    ],
+    "forbidden_claims": [
+      "stub area 会优先泛洪所有外部 LSA"
+    ],
+    "difficulty": "easy",
+    "category": "protocol",
+    "gold_answer": "AS-external LSA 不会被泛洪到 stub area 内，也不能穿越 stub area 继续传播。"
+  },
+  {
+    "id": "eval_038",
+    "question": "为什么 OSPF 虚链路不能穿过 stub area，而且 AS boundary router 也不能放在 stub area 内部？",
+    "relevant_chunk_ids": [
+      4583,
+      4584,
+      4799,
+      4803,
+      4843,
+      4848,
+      4861
+    ],
+    "required_facts": [
+      "Virtual links cannot be configured through stub areas",
+      "AS boundary routers cannot be placed internal to stub areas"
+    ],
+    "forbidden_claims": [
+      "虚链路最推荐部署在 stub area 中作为默认做法"
+    ],
+    "difficulty": "hard",
+    "category": "protocol",
+    "gold_answer": "因为 stub area 本身屏蔽外部 LSA，设计目标是限制外部路由传播；虚链路和 ASBR 都依赖完整的骨干/外部路由语义，因此 RFC 2328 明确禁止。"
+  },
+  {
+    "id": "eval_039",
+    "question": "在 OSPF 链路状态数据库里，router-LSA 和 network-LSA 分别由谁产生？",
+    "relevant_chunk_ids": [
+      3966,
+      3967,
+      3968,
+      3972,
+      4571,
+      4572,
+      4573,
+      4574,
+      4575,
+      4841,
+      4845,
+      4846,
+      4877,
+      4878
+    ],
+    "required_facts": [
+      "A router-LSA is generated by each router in the area",
+      "One network-LSA is generated for each transit broadcast and NBMA network"
+    ],
+    "forbidden_claims": [
+      "router-LSA 只能由 designated router 生成"
+    ],
+    "difficulty": "medium",
+    "category": "protocol",
+    "gold_answer": "router-LSA 由区域内每台路由器生成，用来描述自身接口状态；network-LSA 则对每个 transit broadcast 或 NBMA 网络生成，反映该网络与附着路由器关系。"
+  },
+  {
+    "id": "eval_040",
+    "question": "在广播型网络里，OSPF 的 DR/BDR 对邻接和泛洪模型有什么影响？",
+    "relevant_chunk_ids": [
+      3997,
+      3999,
+      4001,
+      4004,
+      4007,
+      4022,
+      4024,
+      4025,
+      4568,
+      4789,
+      4792,
+      4811,
+      4815,
+      4819
+    ],
+    "required_facts": [
+      "The Designated Router becomes adjacent to all other routers on the network",
+      "Backup Designated Router performs a lesser function during flooding",
+      "部分 OSPF 更新和确认会发往 AllDRouters"
+    ],
+    "forbidden_claims": [
+      "DR 和 BDR 在广播网中不会影响任何泛洪行为"
+    ],
+    "difficulty": "hard",
+    "category": "protocol",
+    "gold_answer": "DR 会与其他路由器建立全邻接并承担主要泛洪角色，BDR 作为备份承担较轻职责；部分链路状态更新与确认也会使用 AllDRouters 组播。"
+  },
+  {
+    "id": "eval_041",
+    "question": "OSPF 选举 DR 时，接口优先级为 0 的路由器代表什么含义？",
+    "relevant_chunk_ids": [
+      3878,
+      3996,
+      3997,
+      4001,
+      4004,
+      4005,
+      4811,
+      4815,
+      4819,
+      4820,
+      4874
+    ],
+    "required_facts": [
+      "Router Priority set to 0 is ineligible to become Designated Router"
+    ],
+    "forbidden_claims": [
+      "优先级为 0 代表该路由器将被优先选为 BDR"
+    ],
+    "difficulty": "medium",
+    "category": "protocol",
+    "gold_answer": "表示该路由器没有资格成为该网络上的 DR。"
+  },
+  {
+    "id": "eval_042",
+    "question": "为什么 OSPF 邻居之间的 HelloInterval 和 RouterDeadInterval 必须一致？",
+    "relevant_chunk_ids": [
+      4566,
+      4585,
+      4586,
+      4815,
+      4820,
+      4821,
+      4822,
+      4873
+    ],
+    "required_facts": [
+      "Hello Packet 指明 RouterDeadInterval",
+      "HelloInterval 与 RouterDeadInterval must be the same for all routers attached to a common network"
+    ],
+    "forbidden_claims": [
+      "OSPF 邻居的 HelloInterval 和 DeadInterval 可以任意不同也不会影响邻接"
+    ],
+    "difficulty": "medium",
+    "category": "protocol",
+    "gold_answer": "因为它们共同决定邻居保活与失效判定，RFC 2328 要求同一链路上的路由器在这两个计时器上保持一致，否则邻接无法正常维持。"
+  },
+  {
+    "id": "eval_043",
+    "question": "FRR 文档中的 End-of-RIB（EOR）标记在 IPv4 单播和其他地址族上分别是什么形式，运维上通常拿它判断什么？",
+    "relevant_chunk_ids": [
+      3286,
+      3287,
+      3288,
+      3289,
+      3290,
+      4044,
+      4365,
+      4392,
+      4393,
+      4538,
+      4632,
+      4637
+    ],
+    "required_facts": [
+      "FRR 文档给出 EOR 在不同地址族上的报文形式",
+      "EOR 用于标记该地址族初始更新结束"
+    ],
+    "forbidden_claims": [
+      "EOR 是 OSPF 用来确认 LSA 重传完成的专用报文"
+    ],
+    "difficulty": "hard",
+    "category": "monitoring",
+    "gold_answer": "对 IPv4 单播，EOR 是最小长度的 UPDATE；对其他地址族，是只携带空 MP_UNREACH_NLRI 的 UPDATE。运维上常用它判断某邻居初始路由同步阶段是否结束。"
+  },
+  {
+    "id": "eval_044",
+    "question": "FRR 的 `show bgp neighbors brief` 输出里，为什么会区分 `established` 和 `failed` 这样的邻居集合？",
+    "relevant_chunk_ids": [
+      3691,
+      3832,
+      4398,
+      4399,
+      4507,
+      4508,
+      4509,
+      4657,
+      4658,
+      4659
+    ],
+    "required_facts": [
+      "FRR 文档说明 established 只包含 Established state 邻居",
+      "failed 包含未建立状态如 Idle、Active、Connect"
+    ],
+    "forbidden_claims": [
+      "show bgp neighbors brief 只能显示已经建立的邻居，无法看失败会话"
+    ],
+    "difficulty": "medium",
+    "category": "monitoring",
+    "gold_answer": "因为它用于快速把已建立会话和未建立会话分开看，`established` 便于查看正常邻居，`failed` 便于定位 Idle、Active、Connect 等异常状态邻居。"
+  },
+  {
+    "id": "eval_045",
+    "question": "在 Junos `show bgp summary` 的已建立会话输出中，`State|#Active/Received/Accepted/Damped` 这类字段主要想让运维人员看什么？",
+    "relevant_chunk_ids": [
+      3691,
+      3831,
+      3832,
+      3929,
+      3930,
+      3937,
+      3938,
+      3949,
+      3950,
+      3951,
+      3957,
+      3958
+    ],
+    "required_facts": [
+      "建立状态下该字段会展示 Active/Received/Accepted/Damped 路由数量",
+      "Junos 样例展示了 Establ 与各 RIB 计数"
+    ],
+    "forbidden_claims": [
+      "Junos show bgp summary 在已建立状态下不会显示任何路由计数"
+    ],
+    "difficulty": "medium",
+    "category": "monitoring",
+    "gold_answer": "它把会话状态和各 RIB 中活跃、接收、接受、抑制的路由数量放在一起，便于快速判断会话虽已建立，但实际学到和生效了多少路由。"
+  },
+  {
+    "id": "eval_046",
+    "question": "如果 Junos `show bgp summary` 里某邻居显示 `Active` 或 `Idle`，通常意味着什么？",
+    "relevant_chunk_ids": [
+      3445,
+      3446,
+      3447,
+      3832,
+      3943,
+      3944,
+      3945,
+      3949,
+      3958,
+      4065,
+      4066,
+      4068,
+      4069
+    ],
+    "required_facts": [
+      "Junos 样例中未建立邻居会显示 Active 或 Idle",
+      "已建立邻居则显示 Establ 及相应路由统计"
+    ],
+    "forbidden_claims": [
+      "Active 和 Idle 表示 BGP 路由已经完成收敛"
+    ],
+    "difficulty": "medium",
+    "category": "monitoring",
+    "gold_answer": "意味着该 BGP 会话尚未进入 Established，设备仍在尝试建连或处于未建立状态，需要进一步检查 TCP 连通性、认证、AS 配置和策略。"
+  },
+  {
+    "id": "eval_047",
+    "question": "在 Junos `show ospf neighbor` 输出里，邻居状态为 `2Way` 一般说明到哪一步了？",
+    "relevant_chunk_ids": [
+      3879,
+      3880,
+      3962,
+      3983,
+      3984,
+      4013,
+      4015,
+      4016,
+      4023,
+      4024,
+      4822,
+      4823,
+      4824,
+      4825,
+      4826
+    ],
+    "required_facts": [
+      "2Way 表示双向通信已建立",
+      "DR/BDR 从状态为 2Way 或更高的邻居集合中选择"
+    ],
+    "forbidden_claims": [
+      "2Way 表示链路状态数据库已经完全同步"
+    ],
+    "difficulty": "medium",
+    "category": "monitoring",
+    "gold_answer": "说明双向通信已经确认，Hello 协议已保证彼此能看到对方；这是开始正式建立邻接之前的最高非邻接状态，DR/BDR 会从 2Way 或更高状态邻居中选出。"
+  },
+  {
+    "id": "eval_048",
+    "question": "如果 `show ospf neighbor` 显示邻居处于 `Loading`，这通常表示什么同步动作正在发生？",
+    "relevant_chunk_ids": [
+      3877,
+      3878,
+      3879,
+      3880,
+      4016,
+      4017,
+      4018,
+      4021,
+      4023,
+      4823,
+      4824,
+      4826,
+      4831,
+      4832
+    ],
+    "required_facts": [
+      "Loading 状态下会发送 link-state request packets 以获取更近期的 advertisements"
+    ],
+    "forbidden_claims": [
+      "Loading 表示 OSPF 会话已经关闭并停止任何 LSA 请求"
+    ],
+    "difficulty": "medium",
+    "category": "monitoring",
+    "gold_answer": "表示设备正在向邻居请求并获取在 Exchange 阶段发现但尚未收到的较新 LSA，链路状态数据库仍在补齐。"
+  },
+  {
+    "id": "eval_049",
+    "question": "在 Junos `show ospf neighbor detail` 里，`Pri`、`Dead`、`DR`、`BDR` 这些字段分别帮助你判断什么？",
+    "relevant_chunk_ids": [
+      3878,
+      3993,
+      3997,
+      3999,
+      4004,
+      4005,
+      4021,
+      4022,
+      4023,
+      4024,
+      4025,
+      4815,
+      4819,
+      4822
+    ],
+    "required_facts": [
+      "Output Fields 给出 Pri、Dead、DR/BDR 的含义",
+      "detail 样例输出展示这些字段的实际位置"
+    ],
+    "forbidden_claims": [
+      "Pri 字段表示 BGP Local Preference"
+    ],
+    "difficulty": "easy",
+    "category": "monitoring",
+    "gold_answer": "`Pri` 帮助判断 DR 选举资格，`Dead` 反映失效倒计时，`DR`/`BDR` 指出当前指定路由器与备份指定路由器是谁。"
+  },
+  {
+    "id": "eval_050",
+    "question": "Junos `show ospf neighbor extensive` 中的 `Link state retransmission list` 对运维排障有什么价值？",
+    "relevant_chunk_ids": [
+      3878,
+      3879,
+      3882,
+      3965,
+      3971,
+      3972,
+      3986,
+      3993,
+      3995,
+      4016,
+      4021,
+      4022,
+      4023,
+      4025,
+      4823,
+      4826,
+      4831,
+      4856
+    ],
+    "required_facts": [
+      "extensive 输出可显示 link state retransmission list",
+      "列表中包含 Type、LSA ID、Adv rtr、Seq 等信息"
+    ],
+    "forbidden_claims": [
+      "OSPF retransmission list 只记录 Linux 套接字错误码"
+    ],
+    "difficulty": "hard",
+    "category": "monitoring",
+    "gold_answer": "它展示仍需重传的 LSA 条目及其类型、LSA ID、Advertising Router、序列号等，便于判断数据库同步卡在哪些广告、哪些邻居上。"
+  }
+]

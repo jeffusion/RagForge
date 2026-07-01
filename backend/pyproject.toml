@@ -1,0 +1,57 @@
+[project]
+name = "rag-knowledge-qa"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.34",
+    "pydantic>=2.10",
+    "pydantic-settings>=2.7",
+    "sqlalchemy>=2.0",
+    "asyncpg>=0.30",
+    "pgvector>=0.3",
+    "openai>=1.60",
+    "httpx>=0.28",
+    "python-dotenv>=1.0",
+    "pymupdf>=1.25",
+    "ragas>=0.4.3",
+    "langchain-community>=0.3,<0.4",
+    "langchain-openai>=0.3.0",
+    "tiktoken>=0.12",
+]
+
+[project.optional-dependencies]
+doc-parsers = [
+    "beautifulsoup4>=4.12",
+    "python-docx>=1.1",
+    "python-pptx>=0.6",
+]
+reranker = [
+    "FlagEmbedding>=1.2",
+    "torch>=2.1",
+    # FlagEmbedding 1.x 使用了 tokenizer.prepare_for_model（transformers 5.x 已移除），锁 4.x
+    "transformers>=4.40,<5",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=6.0",
+    "ruff>=0.8",
+    "mypy>=1.14",
+]
+
+[tool.uv]
+# torch 使用 CPU-only 版本（cross-encoder reranker 仅需 CPU 推理，避免 ~4GB CUDA 依赖）
+find-links = ["https://download.pytorch.org/whl/cpu/torch_stable.html"]
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[tool.pytest.ini_options]
+markers = [
+    "slow: integration tests that hit the real database and external LLM or embedding APIs",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

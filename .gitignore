@@ -1,0 +1,41 @@
+# Environment
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+
+# Data & Models — too large for git
+data/
+model_cache/
+
+# Docker volumes
+.pgdata/
+
+# IDE & Tools
+.codegraph/
+.omo/
+.playwright-mcp/
+.cortexkit/
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp
+/tmp/
+*.tmp
+.codegraph

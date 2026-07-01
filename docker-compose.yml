@@ -1,0 +1,67 @@
+services:
+  postgres:
+    image: paradedb/paradedb:v0.24.1-pg17
+    environment:
+      POSTGRES_DB: rag_qa
+      POSTGRES_USER: rag
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-devpassword}
+    command: 'postgres -c shared_preload_libraries=''pg_search,pg_cron''
+
+      '
+    volumes:
+    - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - pg_isready -U rag -d rag_qa
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+    - internal
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        BUILDKIT_GPU: ${BUILDKIT_GPU:-false}
+    environment:
+      DATABASE_URL: postgresql+asyncpg://rag:${POSTGRES_PASSWORD:-devpassword}@postgres:5432/rag_qa
+      DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY}
+      DASHSCOPE_BASE_URL: ${DASHSCOPE_BASE_URL:-https://dashscope.aliyuncs.com/compatible-mode/v1}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-v4}
+      EMBEDDING_DIMENSIONS: '1024'
+      CHUNK_SIZE: ${CHUNK_SIZE:-1024}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY}
+      DEEPSEEK_BASE_URL: ${DEEPSEEK_BASE_URL:-https://api.deepseek.com}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-v4-flash}
+      RERANKER_MODEL_PATH: /app/model_cache/BAAI/bge-reranker-v2-m3
+      RERANKER_MODE: ${RERANKER_MODE:-api}
+      RERANKER_API_MODEL: ${RERANKER_API_MODEL:-qwen3-rerank}
+      QUERY_REWRITE_ENABLED: ${QUERY_REWRITE_ENABLED:-false}
+    volumes:
+    - ./data/samples:/app/samples:ro
+    - ./data/miracl-zh:/app/miracl-zh:ro
+    - ./migrations:/app/migrations:ro
+    - ./data/model_cache/OTel-Reranker-0.6B:/app/model_cache/OTel-Reranker-0.6B:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+    - internal
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    volumes:
+    - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+    - ${PORT:-80}:80
+    depends_on:
+    - backend
+    networks:
+    - internal
+volumes:
+  pgdata: null
+networks:
+  internal: null

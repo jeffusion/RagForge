@@ -1,0 +1,72 @@
+[
+  {
+    "query": "在 iBGP 拓扑中，部署 BGP Route Reflector 的核心目的是什么？",
+    "preserve": 2,
+    "promo": 3,
+    "demo": 3,
+    "t": 38.1984601020813
+  },
+  {
+    "query": "为什么不应该在应用到 Route Reflector 客户端的 route-map 中使用 `set",
+    "preserve": 4,
+    "promo": 1,
+    "demo": 1,
+    "t": 44.22049021720886
+  },
+  {
+    "query": "在 Cisco/FRR 风格的 BGP 配置里，`neighbor x.x.x.x remote-a",
+    "preserve": 2,
+    "promo": 3,
+    "demo": 3,
+    "t": 64.938152551651
+  },
+  {
+    "query": "RFC 4271 为什么假设同一 AS 内的所有 BGP speaker 之间需要维护 iBGP 连",
+    "preserve": 2,
+    "promo": 3,
+    "demo": 3,
+    "t": 42.020814180374146
+  },
+  {
+    "query": "在 BGP 中，什么场景下会出现 RFC 4271 描述的 third-party NEXT_HOP",
+    "preserve": 3,
+    "promo": 2,
+    "demo": 2,
+    "t": 48.52278709411621
+  },
+  {
+    "query": "如果某条 BGP 最优路由的 IGP 到达下一跳代价发生变化，路由器应该怎样处理？",
+    "preserve": 3,
+    "promo": 2,
+    "demo": 2,
+    "t": 45.571330308914185
+  },
+  {
+    "query": "BGP 把路由发给内部对等体时，AS_PATH 通常会怎样携带？",
+    "preserve": 3,
+    "promo": 2,
+    "demo": 2,
+    "t": 46.686890602111816
+  },
+  {
+    "query": "FRR 的 `neighbor PEER soft-reconfiguration inbound`",
+    "preserve": 3,
+    "promo": 2,
+    "demo": 2,
+    "t": 39.08379364013672
+  },
+  {
+    "query": "FRR 中 `bgp route-reflector allow-outbound-policy` ",
+    "preserve": 3,
+    "promo": 2,
+    "demo": 2,
+    "t": 45.40542531013489
+  },
+  {
+    "query": "FRR 示例中把不同 `prefix-list` 绑定到客户、对等和上游邻居的入方向，主要是在做什么",
+    "preserve": 2,
+    "promo": 3,
+    "demo": 3,
+    "t": 56.88842582702637
+  }
+]
